@@ -206,7 +206,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {access.isViewer && (
               <span
                 className="rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground"
-                title="You can look at everything but not change anything. Ask your agency administrator for edit access."
+                title="You can look at everything but not change anything. Ask an administrator for edit access."
               >
                 View only
               </span>
