@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  ExternalLink,
   Landmark,
   Lightbulb,
   Scale,
@@ -30,6 +31,7 @@ import {
 import { ConnectBankButton } from "@/components/connect-bank-button";
 import { KpiCard } from "@/components/kpi-card";
 import { AccountFilter, RangePicker } from "@/components/range-picker";
+import { Button } from "@/components/ui/button";
 import {
   formatCompact,
   formatCurrency,
@@ -68,6 +70,18 @@ const CHART_COLORS = [
   "#7b7fa6",
   "#2e9d5b",
 ];
+
+const ACH_SIGNUP_URL = "https://portal.imaxdigital.com/signup/Probooks-LLC";
+
+function AchSignupLink({ size }: { size?: "lg" }) {
+  return (
+    <Button asChild variant="outline" size={size}>
+      <a href={ACH_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+        <ExternalLink /> ACH Signup
+      </a>
+    </Button>
+  );
+}
 
 function Dashboard() {
   const [preset, setPreset] = useState<RangePreset>("last_6_months");
@@ -138,8 +152,9 @@ function Dashboard() {
           We import up to 24 months of history, categorize every transaction and keep everything in
           sync automatically.
         </p>
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
           <ConnectBankButton size="lg" />
+          <AchSignupLink size="lg" />
         </div>
       </div>
     );
@@ -155,6 +170,7 @@ function Dashboard() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <AchSignupLink />
           <AccountFilter
             accounts={dash.data?.accounts ?? []}
             value={accountIds}
